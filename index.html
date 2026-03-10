@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TalentQueue — Interview as a Service</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --black:#1d1d1f; --g1:#424245; --g2:#6e6e73; --g3:#86868b;
+  --g4:#aeaeb2; --g5:#d1d1d6; --g6:#e5e5ea; --bg:#f5f5f7; --w:#fff;
+  --blue:#0071e3; --green:#30d158; --indigo:#5e5ce6;
+  --orange:#ff9f0a; --teal:#32ade6; --red:#ff3b30;
+  --glass:rgba(255,255,255,0.75);
+  --nav-h:52px; --r:22px; --pill:100px;
+  --font:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-font-smoothing:antialiased}
+body{font-family:var(--font);background:var(--w);color:var(--black);overflow-x:hidden;line-height:1.5}
+a{text-decoration:none}
+img{display:block;max-width:100%}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:999;height:var(--nav-h);
+  background:rgba(255,255,255,.85);backdrop-filter:saturate(180%) blur(20px);
+  -webkit-backdrop-filter:saturate(180%) blur(20px);
+  border-bottom:1px solid rgba(0,0,0,.08);
+  display:flex;align-items:center;justify-content:space-between;padding:0 5%;
+  transition:background .3s}
+.logo{font-size:1.05rem;font-weight:700;color:var(--black);display:flex;align-items:center;gap:8px;letter-spacing:-.02em}
+.logo-mark{width:26px;height:26px;border-radius:7px;background:var(--black);display:flex;align-items:center;justify-content:center;font-size:.6rem;font-weight:800;color:#fff;letter-spacing:-.01em}
+.nav-links{display:flex;align-items:center;gap:2px;list-style:none}
+.nav-links a{font-size:.83rem;font-weight:500;color:var(--g1);padding:6px 12px;border-radius:var(--pill);transition:all .2s}
+.nav-links a:hover{background:var(--bg);color:var(--black)}
+.nav-links a.active{color:var(--blue)}
+.nav-cta{display:flex;gap:8px}
+
+/* BUTTONS */
+.btn{display:inline-flex;align-items:center;gap:6px;padding:9px 20px;border-radius:var(--pill);
+  font-family:var(--font);font-size:.86rem;font-weight:500;cursor:pointer;border:none;
+  transition:all .22s cubic-bezier(.4,0,.2,1);white-space:nowrap}
+.btn-fill{background:var(--black);color:#fff}
+.btn-fill:hover{background:#3a3a3c;transform:scale(1.02)}
+.btn-blue{background:var(--blue);color:#fff;box-shadow:0 2px 10px rgba(0,113,227,.3)}
+.btn-blue:hover{background:#0077ed;transform:scale(1.02);box-shadow:0 4px 18px rgba(0,113,227,.4)}
+.btn-ghost{background:var(--bg);color:var(--g1)}
+.btn-ghost:hover{background:var(--g6);color:var(--black)}
+.btn-outline{background:transparent;color:var(--blue);border:1.5px solid rgba(0,113,227,.3)}
+.btn-outline:hover{background:rgba(0,113,227,.05);border-color:var(--blue)}
+.btn-lg{padding:13px 28px;font-size:.93rem}
+.btn-xl{padding:16px 36px;font-size:.98rem;font-weight:600}
+
+/* HAMBURGER + MOBILE NAV */
+.ham{display:none;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer;padding:4px}
+.ham span{display:block;width:22px;height:1.5px;background:var(--black);border-radius:2px;transition:all .3s}
+.mob-nav{position:fixed;inset:0;z-index:998;background:rgba(255,255,255,.96);backdrop-filter:blur(20px);
+  transform:translateY(-100%);transition:transform .4s cubic-bezier(.4,0,.2,1);
+  padding:var(--nav-h) 5% 0}
+.mob-nav.open{transform:translateY(0)}
+.mob-nav ul{list-style:none;padding-top:28px;display:flex;flex-direction:column;gap:0}
+.mob-nav a{display:block;padding:14px 0;font-size:1.2rem;font-weight:600;color:var(--black);border-bottom:1px solid var(--g6)}
+.mob-cta{margin-top:20px;display:flex;flex-direction:column;gap:10px}
+
+/* SECTIONS */
+section{padding:88px 5%}
+.eyebrow{font-size:.76rem;font-weight:600;text-transform:uppercase;letter-spacing:.1em;color:var(--blue);margin-bottom:12px}
+.eyebrow.green{color:var(--green)} .eyebrow.indigo{color:var(--indigo)}
+.eyebrow.orange{color:var(--orange)} .eyebrow.teal{color:var(--teal)}
+
+/* TYPE */
+.t-hero{font-size:clamp(2.8rem,6.5vw,5.6rem);font-weight:700;letter-spacing:-.04em;line-height:1.05}
+.t-title{font-size:clamp(1.9rem,3.8vw,3.2rem);font-weight:700;letter-spacing:-.03em;line-height:1.1}
+.t-head{font-size:clamp(1.3rem,2.2vw,1.8rem);font-weight:600;letter-spacing:-.02em;line-height:1.2}
+.t-sub{font-size:clamp(.95rem,1.4vw,1.18rem);font-weight:400;color:var(--g2);line-height:1.65}
+.tc{text-align:center} .mx{margin-left:auto;margin-right:auto}
+
+/* HERO */
+.hero{min-height:100vh;padding:calc(var(--nav-h) + 72px) 5% 72px;
+  display:flex;align-items:center;position:relative;overflow:hidden;background:var(--w)}
+.hero::before{content:'';position:absolute;top:-180px;right:-80px;width:650px;height:650px;border-radius:50%;
+  background:radial-gradient(circle,rgba(0,113,227,.06) 0%,transparent 70%);pointer-events:none}
+.hero::after{content:'';position:absolute;bottom:-80px;left:-60px;width:480px;height:480px;border-radius:50%;
+  background:radial-gradient(circle,rgba(94,92,230,.05) 0%,transparent 70%);pointer-events:none}
+.hero-inner{max-width:820px;position:relative;z-index:1}
+
+.chip{display:inline-flex;align-items:center;gap:7px;background:var(--bg);
+  border:1px solid var(--g6);padding:5px 13px 5px 7px;border-radius:var(--pill);
+  font-size:.78rem;font-weight:500;color:var(--g1);margin-bottom:26px;
+  animation:fadeUp .55s cubic-bezier(.4,0,.2,1) both}
+.chip-dot{width:18px;height:18px;border-radius:50%;background:var(--green);
+  display:flex;align-items:center;justify-content:center;font-size:.55rem;color:#fff;font-weight:800;
+  box-shadow:0 0 0 4px rgba(48,209,88,.15);flex-shrink:0}
+
+.hero h1{animation:fadeUp .6s cubic-bezier(.4,0,.2,1) .1s both;margin-bottom:22px}
+.hero h1 .accent{color:var(--blue)}
+.hero-sub{font-size:clamp(1rem,1.6vw,1.22rem);color:var(--g2);max-width:560px;
+  line-height:1.65;margin-bottom:32px;animation:fadeUp .6s cubic-bezier(.4,0,.2,1) .18s both}
+.hero-actions{display:flex;flex-wrap:wrap;gap:10px;animation:fadeUp .6s cubic-bezier(.4,0,.2,1) .26s both}
+
+/* Stats bar */
+.hero-stats{margin-top:56px;display:flex;border:1px solid var(--g6);
+  border-radius:var(--r);overflow:hidden;width:fit-content;
+  animation:fadeUp .6s cubic-bezier(.4,0,.2,1) .35s both}
+.hs{padding:18px 32px;border-right:1px solid var(--g6)}
+.hs:last-child{border-right:none}
+.hs-val{font-size:1.7rem;font-weight:700;letter-spacing:-.03em;display:block;line-height:1;margin-bottom:4px}
+.hs-label{font-size:.73rem;color:var(--g3);font-weight:500;white-space:nowrap}
+
+/* Float cards */
+.hero-cards{position:absolute;right:4%;top:50%;transform:translateY(-50%);
+  display:flex;flex-direction:column;gap:11px;width:288px;z-index:2}
+.hcard{background:var(--glass);backdrop-filter:blur(20px) saturate(180%);
+  -webkit-backdrop-filter:blur(20px) saturate(180%);
+  border:1px solid rgba(255,255,255,.55);border-radius:18px;padding:16px 18px;
+  box-shadow:0 8px 28px rgba(0,0,0,.07),0 2px 6px rgba(0,0,0,.04)}
+.hcard:nth-child(1){margin-left:0;animation:fadeUp 1s cubic-bezier(.4,0,.2,1) .5s both,hFloat 5s ease-in-out 1.5s infinite}
+.hcard:nth-child(2){margin-left:22px;animation:fadeUp 1s cubic-bezier(.4,0,.2,1) .65s both,hFloat 5s ease-in-out 2s infinite}
+.hcard:nth-child(3){margin-left:11px;animation:fadeUp 1s cubic-bezier(.4,0,.2,1) .8s both,hFloat 5s ease-in-out 2.5s infinite}
+@keyframes hFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+.hcard-hd{display:flex;align-items:center;gap:9px;margin-bottom:8px}
+.hcard-ico{width:30px;height:30px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:.85rem;flex-shrink:0}
+.hcard-name{font-size:.84rem;font-weight:600;color:var(--black)}
+.hcard-sub{font-size:.68rem;color:var(--g3)}
+.hcard-body{font-size:.74rem;color:var(--g2);line-height:1.5}
+.chips{display:flex;flex-wrap:wrap;gap:4px;margin-top:7px}
+.c{padding:2px 8px;border-radius:var(--pill);font-size:.65rem;font-weight:600}
+.c-blue{background:rgba(0,113,227,.1);color:var(--blue)}
+.c-green{background:rgba(48,209,88,.1);color:#28a745}
+.c-indigo{background:rgba(94,92,230,.1);color:var(--indigo)}
+.c-orange{background:rgba(255,159,10,.1);color:var(--orange)}
+.mbar{background:var(--g6);border-radius:var(--pill);height:3px;margin-top:8px;overflow:hidden}
+.mfill{height:100%;border-radius:var(--pill);animation:fillA 1.5s ease forwards 2s}
+@keyframes fillA{from{width:0!important}}
+.mf-blue{background:var(--blue)} .mf-green{background:var(--green)}
+
+/* LOGO STRIP */
+.strip{background:var(--bg);border-top:1px solid var(--g6);border-bottom:1px solid var(--g6);
+  padding:28px 0;overflow:hidden}
+.strip-label{text-align:center;font-size:.7rem;font-weight:600;text-transform:uppercase;
+  letter-spacing:.12em;color:var(--g4);margin-bottom:20px}
+.strip-scroll{display:flex;gap:56px;align-items:center;
+  animation:scroll 22s linear infinite;width:max-content}
+@keyframes scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.sname{font-size:1rem;font-weight:700;color:var(--g4);white-space:nowrap;letter-spacing:-.01em}
+
+/* HOW IT WORKS */
+.how-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;
+  margin-top:48px;background:var(--g6);border-radius:var(--r);overflow:hidden}
+.step{background:var(--w);padding:36px 28px;transition:background .25s}
+.step:hover{background:var(--bg)}
+.step-n{font-size:2.5rem;font-weight:800;letter-spacing:-.05em;color:var(--g6);display:block;margin-bottom:16px;line-height:1}
+.step-ico{width:40px;height:40px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:1.1rem;margin-bottom:14px}
+.step h3{font-size:.96rem;font-weight:600;color:var(--black);margin-bottom:6px;letter-spacing:-.01em}
+.step p{font-size:.82rem;color:var(--g2);line-height:1.65}
+
+/* BENTO */
+.bento{display:grid;grid-template-columns:repeat(12,1fr);gap:14px;margin-top:48px}
+.bc{background:var(--w);border-radius:var(--r);padding:32px;
+  border:1px solid var(--g6);transition:transform .28s cubic-bezier(.4,0,.2,1),box-shadow .28s;overflow:hidden}
+.bc:hover{transform:translateY(-4px);box-shadow:0 18px 50px rgba(0,0,0,.07)}
+.b1{grid-column:span 7} .b2{grid-column:span 5}
+.b3{grid-column:span 4} .b4{grid-column:span 4} .b5{grid-column:span 4}
+.b6{grid-column:span 12;display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:center}
+.bc-ico{width:44px;height:44px;border-radius:13px;display:flex;align-items:center;justify-content:center;font-size:1.2rem;margin-bottom:18px}
+.bc h3{font-size:1.05rem;font-weight:600;color:var(--black);margin-bottom:7px;letter-spacing:-.01em}
+.bc p{font-size:.85rem;color:var(--g2);line-height:1.7}
+.met-row{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:24px}
+.met strong{font-size:1.5rem;font-weight:700;letter-spacing:-.03em;display:block;margin-bottom:2px}
+.met span{font-size:.72rem;color:var(--g3)}
+.tl{display:flex;flex-direction:column}
+.tl-item{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--g6)}
+.tl-item:last-child{border-bottom:none}
+.tl-dot{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.68rem;font-weight:700;color:#fff;flex-shrink:0;margin-top:1px}
+.tl-c strong{display:block;font-size:.84rem;font-weight:600;color:var(--black);margin-bottom:1px}
+.tl-c span{font-size:.74rem;color:var(--g3)}
+
+/* UNIVERSITIES */
+.uni{background:var(--black);position:relative;overflow:hidden}
+.uni::before{content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse 55% 75% at 15% 50%,rgba(94,92,230,.28) 0%,transparent 60%),
+             radial-gradient(ellipse 45% 55% at 85% 30%,rgba(0,113,227,.22) 0%,transparent 55%),
+             radial-gradient(ellipse 35% 35% at 55% 85%,rgba(48,209,88,.1) 0%,transparent 50%);
+  pointer-events:none}
+.uni-in{position:relative;z-index:1}
+.uni-hero{text-align:center;max-width:680px;margin:0 auto 60px}
+.uni-hero .t-title{color:#fff;margin-bottom:14px}
+.uni-hero .t-sub{color:rgba(255,255,255,.52);max-width:500px;margin:0 auto 30px}
+
+.uni-stats-row{display:grid;grid-template-columns:repeat(4,1fr);
+  background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.09);
+  border-radius:var(--r);overflow:hidden;margin-bottom:48px}
+.ust{padding:24px 20px;border-right:1px solid rgba(255,255,255,.07);text-align:center}
+.ust:last-child{border-right:none}
+.ust strong{font-size:2rem;font-weight:700;letter-spacing:-.04em;color:#fff;display:block;margin-bottom:5px}
+.ust span{font-size:.74rem;color:rgba(255,255,255,.35)}
+
+.uni-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:48px}
+.ucard{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);
+  border-radius:var(--r);padding:28px;backdrop-filter:blur(10px);transition:all .28s}
+.ucard:hover{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.18);transform:translateY(-4px)}
+.ucard-ico{width:48px;height:48px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:1.3rem;margin-bottom:16px}
+.ucard h3{font-size:1rem;font-weight:600;color:#fff;margin-bottom:8px;letter-spacing:-.01em}
+.ucard p{font-size:.83rem;color:rgba(255,255,255,.45);line-height:1.7}
+
+.uni-feats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:48px}
+.ufeat{display:flex;gap:12px;align-items:flex-start;
+  background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);
+  border-radius:16px;padding:18px;transition:all .25s}
+.ufeat:hover{background:rgba(255,255,255,.07)}
+.ufeat-ico{width:34px;height:34px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:.9rem;flex-shrink:0}
+.ufeat-t strong{display:block;font-size:.86rem;font-weight:600;color:#fff;margin-bottom:2px}
+.ufeat-t span{font-size:.77rem;color:rgba(255,255,255,.4);line-height:1.55}
+
+.uni-logos{text-align:center;margin-bottom:44px}
+.ul-label{font-size:.7rem;font-weight:600;text-transform:uppercase;letter-spacing:.12em;color:rgba(255,255,255,.28);margin-bottom:18px}
+.ul-row{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+.ul-badge{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);
+  border-radius:var(--pill);padding:7px 18px;font-size:.8rem;font-weight:600;
+  color:rgba(255,255,255,.55);transition:all .2s}
+.ul-badge:hover{background:rgba(255,255,255,.12);color:rgba(255,255,255,.85)}
+
+.uni-cta-box{text-align:center;background:rgba(255,255,255,.05);
+  border:1px solid rgba(255,255,255,.1);border-radius:var(--r);padding:44px 40px}
+.uni-cta-box h3{font-size:1.7rem;font-weight:700;color:#fff;margin-bottom:10px;letter-spacing:-.02em}
+.uni-cta-box p{font-size:.96rem;color:rgba(255,255,255,.45);margin-bottom:26px}
+.ucta-btns{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+.btn-glass{background:rgba(255,255,255,.1);color:rgba(255,255,255,.8);
+  border:1px solid rgba(255,255,255,.2);padding:16px 36px;border-radius:var(--pill);
+  font-size:.98rem;font-weight:600;cursor:pointer;transition:all .2s;font-family:var(--font)}
+.btn-glass:hover{background:rgba(255,255,255,.15);color:#fff}
+
+/* TESTIMONIALS */
+.testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:48px}
+.tcard{background:var(--bg);border-radius:var(--r);padding:28px;
+  border:1px solid var(--g6);transition:all .28s}
+.tcard:hover{background:var(--w);box-shadow:0 18px 50px rgba(0,0,0,.07);transform:translateY(-4px)}
+.tcard-stars{color:var(--orange);font-size:.88rem;letter-spacing:2px;margin-bottom:14px}
+.tcard-text{font-size:.92rem;color:var(--g1);line-height:1.75;font-style:italic;margin-bottom:20px}
+.tcard-author{display:flex;align-items:center;gap:11px}
+.ta-av{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.72rem;font-weight:700;color:#fff;flex-shrink:0}
+.ta-name{font-size:.85rem;font-weight:600;color:var(--black)}
+.ta-role{font-size:.73rem;color:var(--g3)}
+
+/* PRICING */
+.price-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:48px;align-items:start}
+.pcard{background:var(--w);border-radius:var(--r);padding:32px;border:1px solid var(--g6);
+  display:flex;flex-direction:column;transition:all .28s}
+.pcard:hover{box-shadow:0 18px 50px rgba(0,0,0,.07);transform:translateY(-4px)}
+.pcard.feat{background:var(--black);border-color:transparent;
+  box-shadow:0 22px 56px rgba(0,0,0,.2);position:relative}
+.feat-pill{position:absolute;top:-13px;left:50%;transform:translateX(-50%);
+  background:var(--blue);color:#fff;font-size:.7rem;font-weight:600;
+  padding:4px 14px;border-radius:var(--pill);white-space:nowrap;letter-spacing:.03em}
+.plan-name{font-size:.75rem;font-weight:600;text-transform:uppercase;letter-spacing:.1em;color:var(--g3);margin-bottom:14px}
+.pcard.feat .plan-name{color:rgba(255,255,255,.38)}
+.price-row{display:flex;align-items:flex-end;gap:3px;margin-bottom:8px}
+.price-row strong{font-size:2.8rem;font-weight:700;letter-spacing:-.05em;line-height:1;color:var(--black)}
+.pcard.feat .price-row strong{color:#fff}
+.price-row span{font-size:.84rem;color:var(--g3);margin-bottom:5px}
+.pcard.feat .price-row span{color:rgba(255,255,255,.32)}
+.plan-desc{font-size:.83rem;color:var(--g2);margin-bottom:24px;line-height:1.6}
+.pcard.feat .plan-desc{color:rgba(255,255,255,.38)}
+.plan-feats{list-style:none;flex:1;display:flex;flex-direction:column;gap:10px;margin-bottom:24px}
+.plan-feats li{display:flex;gap:9px;font-size:.83rem;color:var(--g1)}
+.pcard.feat .plan-feats li{color:rgba(255,255,255,.65)}
+.pf-ck{width:17px;height:17px;border-radius:50%;background:rgba(48,209,88,.15);
+  display:flex;align-items:center;justify-content:center;color:#28a745;font-size:.58rem;flex-shrink:0}
+
+/* FINAL CTA */
+.final-cta{background:var(--w);text-align:center;padding:108px 5%;position:relative;overflow:hidden}
+.final-cta::before{content:'';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+  width:560px;height:360px;border-radius:50%;
+  background:radial-gradient(circle,rgba(0,113,227,.05) 0%,transparent 70%);pointer-events:none}
+.final-cta .t-title{margin-bottom:14px}
+.final-cta .t-sub{max-width:440px;margin:0 auto 36px}
+.cta-row{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+
+/* FOOTER */
+footer{background:var(--bg);border-top:1px solid var(--g6);padding:44px 5% 28px}
+.ft{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:44px;margin-bottom:36px;
+  padding-bottom:36px;border-bottom:1px solid var(--g6)}
+.fb-name{font-size:.96rem;font-weight:700;color:var(--black);margin-bottom:9px}
+.fb-desc{font-size:.8rem;color:var(--g3);line-height:1.7;max-width:220px}
+.fc h4{font-size:.74rem;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:var(--g3);margin-bottom:13px}
+.fc ul{list-style:none;display:flex;flex-direction:column;gap:7px}
+.fc a{font-size:.82rem;color:var(--g2);transition:color .2s}
+.fc a:hover{color:var(--black)}
+.fb-btm{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+.fb-btm p{font-size:.76rem;color:var(--g3)}
+.soc-row{display:flex;gap:7px}
+.soc-btn{width:28px;height:28px;border-radius:7px;background:var(--g6);
+  display:flex;align-items:center;justify-content:center;font-size:.72rem;color:var(--g2);transition:all .2s}
+.soc-btn:hover{background:var(--g5);color:var(--black)}
+
+/* REVEAL */
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .55s cubic-bezier(.4,0,.2,1),transform .55s cubic-bezier(.4,0,.2,1)}
+.reveal.visible{opacity:1;transform:none}
+.d1{transition-delay:.1s} .d2{transition-delay:.2s} .d3{transition-delay:.3s} .d4{transition-delay:.4s}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+
+/* RESPONSIVE */
+@media(max-width:1100px){.hero-cards{display:none}
+  .b1,.b2,.b3,.b4,.b5{grid-column:span 6} .b6{grid-column:span 12;grid-template-columns:1fr}
+  .uni-cards{grid-template-columns:repeat(2,1fr)} .uni-stats-row{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:900px){.how-grid{grid-template-columns:repeat(2,1fr)} .testi-grid{grid-template-columns:repeat(2,1fr)}
+  .price-grid{grid-template-columns:1fr;max-width:380px;margin-left:auto;margin-right:auto}
+  .ft{grid-template-columns:1fr 1fr} .uni-feats{grid-template-columns:1fr}
+  .hero-stats{flex-wrap:wrap;border-radius:16px} .hs{border-right:none;border-bottom:1px solid var(--g6)} .hs:last-child{border-bottom:none}}
+@media(max-width:768px){.nav-links,.nav-cta{display:none} .ham{display:flex}
+  .b1,.b2,.b3,.b4,.b5,.b6{grid-column:span 12} .b6{grid-template-columns:1fr}
+  .uni-cards,.testi-grid{grid-template-columns:1fr} .uni-stats-row{grid-template-columns:1fr 1fr}
+  .ft{grid-template-columns:1fr} section{padding:68px 5%}}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="index.html" class="logo">
+    <div class="logo-mark">TQ</div>TalentQueue
+  </a>
+  <ul class="nav-links">
+    <li><a href="why.html">Why Us</a></li>
+    <li><a href="how-it-works.html">How It Works</a></li>
+    <li><a href="features.html">Features</a></li>
+    <li><a href="#universities">Universities</a></li>
+    <li><a href="pricing.html">Pricing</a></li>
+    <li><a href="blog.html">Resources</a></li>
+  </ul>
+  <div class="nav-cta">
+    <a href="login.html" class="btn btn-ghost">Sign In</a>
+    <a href="demo.html" class="btn btn-blue">Request Demo</a>
+  </div>
+  <button class="ham" id="ham"><span></span><span></span><span></span></button>
+</nav>
+
+<div class="mob-nav" id="mobNav">
+  <ul>
+    <li><a href="why.html">Why TalentQueue</a></li>
+    <li><a href="how-it-works.html">How It Works</a></li>
+    <li><a href="features.html">Features</a></li>
+    <li><a href="#universities">Universities</a></li>
+    <li><a href="interview-as-a-service.html">Interview as a Service</a></li>
+    <li><a href="mock-interviews.html">Mock Interviews</a></li>
+    <li><a href="pricing.html">Pricing</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+  <div class="mob-cta">
+    <a href="login.html" class="btn btn-ghost btn-lg">Sign In</a>
+    <a href="demo.html" class="btn btn-blue btn-lg">Request Demo</a>
+  </div>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="chip"><div class="chip-dot">✓</div>Trusted by 500+ engineering teams</div>
+    <h1 class="t-hero">Hire great engineers.<br><span class="accent">Without the burnout.</span></h1>
+    <p class="hero-sub">TalentQueue handles your entire technical interview pipeline — expert-led, structured, delivered in 2 hours. Your engineers ship code. We screen candidates.</p>
+    <div class="hero-actions">
+      <a href="demo.html" class="btn btn-blue btn-xl">Request Demo →</a>
+      <a href="how-it-works.html" class="btn btn-ghost btn-xl">See how it works</a>
+    </div>
+    <div class="hero-stats">
+      <div class="hs"><span class="hs-val">80%</span><span class="hs-label">Engineering time saved</span></div>
+      <div class="hs"><span class="hs-val">4,200+</span><span class="hs-label">Expert interviewers</span></div>
+      <div class="hs"><span class="hs-val">2 hrs</span><span class="hs-label">Report turnaround</span></div>
+      <div class="hs"><span class="hs-val">98%</span><span class="hs-label">Candidate satisfaction</span></div>
+    </div>
+  </div>
+
+  <div class="hero-cards">
+    <div class="hcard">
+      <div class="hcard-hd">
+        <div class="hcard-ico" style="background:rgba(0,113,227,.1)">👤</div>
+        <div><div class="hcard-name">Priya R.</div><div class="hcard-sub">ex-Stripe · System Design</div></div>
+      </div>
+      <div class="hcard-body">DSA + distributed systems. 312 interviews, 4.9★</div>
+      <div class="chips"><span class="c c-blue">Python</span><span class="c c-indigo">Go</span><span class="c c-blue">K8s</span></div>
+      <div class="mbar"><div class="mfill mf-blue" style="width:96%"></div></div>
+    </div>
+    <div class="hcard">
+      <div class="hcard-hd">
+        <div class="hcard-ico" style="background:rgba(48,209,88,.1)">✅</div>
+        <div><div class="hcard-name">Report Ready</div><div class="hcard-sub">47 min ago</div></div>
+      </div>
+      <div class="hcard-body">Strong hire. Score 9.1/10. Excellent DSA fundamentals.</div>
+      <div class="chips"><span class="c c-green">Strong Hire</span><span class="c c-orange">9.1/10</span></div>
+    </div>
+    <div class="hcard">
+      <div class="hcard-hd">
+        <div class="hcard-ico" style="background:rgba(255,159,10,.1)">⚡</div>
+        <div><div class="hcard-name">Live Queue</div><div class="hcard-sub">Today</div></div>
+      </div>
+      <div class="hcard-body">3 interviews live · 9 queued · 2 reports pending</div>
+      <div class="chips"><span class="c c-green">3 Live</span><span class="c c-blue">9 Queued</span></div>
+      <div class="mbar"><div class="mfill mf-green" style="width:70%"></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- LOGO STRIP -->
+<div class="strip">
+  <p class="strip-label">Trusted by teams at</p>
+  <div style="overflow:hidden">
+    <div class="strip-scroll">
+      <span class="sname">Razorpay</span><span class="sname">Swiggy</span><span class="sname">PhonePe</span>
+      <span class="sname">CRED</span><span class="sname">Zomato</span><span class="sname">Meesho</span>
+      <span class="sname">BrowserStack</span><span class="sname">Freshworks</span><span class="sname">Postman</span><span class="sname">Juspay</span>
+      <span class="sname">Razorpay</span><span class="sname">Swiggy</span><span class="sname">PhonePe</span>
+      <span class="sname">CRED</span><span class="sname">Zomato</span><span class="sname">Meesho</span>
+      <span class="sname">BrowserStack</span><span class="sname">Freshworks</span><span class="sname">Postman</span><span class="sname">Juspay</span>
+    </div>
+  </div>
+</div>
+
+<!-- HOW IT WORKS -->
+<section style="background:var(--w)">
+  <div class="eyebrow">Process</div>
+  <h2 class="t-title">From requirement to hire in hours.</h2>
+  <div class="how-grid reveal">
+    <div class="step"><span class="step-n">01</span><div class="step-ico" style="background:rgba(0,113,227,.08)">📋</div><h3>Submit Requirement</h3><p>Share your JD, stack, and criteria. Takes under 5 minutes.</p></div>
+    <div class="step"><span class="step-n">02</span><div class="step-ico" style="background:rgba(94,92,230,.08)">🎯</div><h3>Expert Matched</h3><p>Matched to a vetted engineer from 4,200+ panel in under 30 min.</p></div>
+    <div class="step"><span class="step-n">03</span><div class="step-ico" style="background:rgba(48,209,88,.08)">💻</div><h3>Live Interview</h3><p>Structured, on-camera interview with real coding and system design.</p></div>
+    <div class="step"><span class="step-n">04</span><div class="step-ico" style="background:rgba(255,159,10,.08)">📊</div><h3>Report Delivered</h3><p>Hire signal, skill ratings, video — delivered within 2 hours.</p></div>
+  </div>
+  <div style="margin-top:32px"><a href="how-it-works.html" class="btn btn-outline btn-lg">See full process →</a></div>
+</section>
+
+<!-- FEATURES BENTO -->
+<section style="background:var(--bg)">
+  <div class="eyebrow">Platform</div>
+  <h2 class="t-title">Everything your hiring<br>process needs.</h2>
+  <div class="bento">
+    <div class="bc b1 reveal">
+      <div class="bc-ico" style="background:rgba(0,113,227,.08)">🔍</div>
+      <h3>AI-Powered Screening</h3>
+      <p>Auto-screen every candidate for technical basics, communication quality, and resume integrity in under 3 minutes. 92% accuracy vs. expert consensus.</p>
+      <div class="met-row">
+        <div class="met"><strong>92%</strong><span>Accuracy</span></div>
+        <div class="met"><strong>3 min</strong><span>Per candidate</span></div>
+        <div class="met"><strong>10×</strong><span>Faster pipeline</span></div>
+      </div>
+    </div>
+    <div class="bc b2 reveal d1">
+      <div class="bc-ico" style="background:rgba(94,92,230,.08)">👥</div>
+      <h3>Expert Panel</h3>
+      <p>4,200+ vetted engineers from Google, Meta, Stripe, Razorpay and top startups — matched by stack and seniority, available on demand.</p>
+    </div>
+    <div class="bc b3 reveal">
+      <div class="bc-ico" style="background:rgba(48,209,88,.08)">⚡</div>
+      <h3>2-Hour Reports</h3>
+      <p>Structured feedback and hire signals within 120 minutes of every interview, always.</p>
+    </div>
+    <div class="bc b4 reveal d1">
+      <div class="bc-ico" style="background:rgba(255,159,10,.08)">🎥</div>
+      <h3>On-Camera</h3>
+      <p>All interviews are on camera with verified interviewer credentials for full transparency.</p>
+    </div>
+    <div class="bc b5 reveal d2">
+      <div class="bc-ico" style="background:rgba(50,173,230,.08)">📈</div>
+      <h3>Insights</h3>
+      <p>Analytics on funnel health, interviewer performance, and sourcing quality.</p>
+    </div>
+    <div class="bc b6 reveal">
+      <div>
+        <div class="bc-ico" style="background:rgba(0,113,227,.08)">🗓️</div>
+        <h3>Live Pipeline Management</h3>
+        <p style="margin-bottom:14px">Track every candidate in real-time with automatic status updates, Slack notifications, and one-click decisions.</p>
+        <div class="chips"><span class="c c-green">ATS Integrations</span><span class="c c-blue">Slack Alerts</span><span class="c c-indigo">Webhooks</span></div>
+      </div>
+      <div class="tl">
+        <div class="tl-item"><div class="tl-dot" style="background:var(--blue)">1</div><div class="tl-c"><strong>Ananya R. — Backend</strong><span>AI Screen passed · Matched to Priya S. (ex-Stripe)</span></div></div>
+        <div class="tl-item"><div class="tl-dot" style="background:var(--indigo)">2</div><div class="tl-c"><strong>Sara — ML Engineer</strong><span>DSA round in progress · Live now ●</span></div></div>
+        <div class="tl-item"><div class="tl-dot" style="background:var(--green)">✓</div><div class="tl-c"><strong>Dev Kumar — System Design</strong><span>Report delivered · Strong Hire · Score 9.1</span></div></div>
+        <div class="tl-item"><div class="tl-dot" style="background:var(--g5)">4</div><div class="tl-c"><strong>Meera — Frontend</strong><span>Scheduled 3:00 PM IST today</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- UNIVERSITIES & COLLEGES -->
+<section class="uni" id="universities">
+  <div class="uni-in">
+
+    <div class="uni-hero reveal">
+      <div class="eyebrow indigo" style="color:#a78bfa">Universities &amp; Colleges</div>
+      <h2 class="t-title">Campus hiring,<br>finally simplified.</h2>
+      <p class="t-sub">Run hundreds of placement interviews in days, not months. Structured, fair, and built for placement season.</p>
+      <div style="display:flex;justify-content:center;gap:10px;flex-wrap:wrap">
+        <a href="demo.html" class="btn btn-blue btn-xl">Talk to Campus Team →</a>
+        <a href="contact.html" class="btn-glass">Get Brochure</a>
+      </div>
+    </div>
+
+    <div class="uni-stats-row reveal">
+      <div class="ust"><strong>300+</strong><span>Partner colleges</span></div>
+      <div class="ust"><strong>50,000+</strong><span>Students interviewed</span></div>
+      <div class="ust"><strong>3×</strong><span>Faster placement season</span></div>
+      <div class="ust"><strong>95%</strong><span>Placement officer satisfaction</span></div>
+    </div>
+
+    <div class="uni-cards">
+      <div class="ucard reveal d1">
+        <div class="ucard-ico" style="background:rgba(94,92,230,.2)">🎓</div>
+        <h3>Campus Placement Drives</h3>
+        <p>Run 500+ interviews in a single placement season without overwhelming your college's resources or recruiter time.</p>
+      </div>
+      <div class="ucard reveal d2">
+        <div class="ucard-ico" style="background:rgba(0,113,227,.2)">🏆</div>
+        <h3>Standardized Evaluation</h3>
+        <p>Every student gets a fair, structured interview using the same rubric — eliminating bias and inconsistency across batches.</p>
+      </div>
+      <div class="ucard reveal d3">
+        <div class="ucard-ico" style="background:rgba(48,209,88,.2)">📊</div>
+        <h3>Placement Analytics</h3>
+        <p>Track your batch's hiring performance, top companies recruiting, skill gaps, and placement rates in one dashboard.</p>
+      </div>
+    </div>
+
+    <div class="uni-feats reveal">
+      <div class="ufeat"><div class="ufeat-ico" style="background:rgba(94,92,230,.2)">⚡</div><div class="ufeat-t"><strong>On-demand scheduling</strong><span>Students self-schedule within windows set by your placement cell</span></div></div>
+      <div class="ufeat"><div class="ufeat-ico" style="background:rgba(0,113,227,.2)">🎯</div><div class="ufeat-t"><strong>Role-specific rounds</strong><span>DSA, System Design, Core CS — tailored to each company's requirements</span></div></div>
+      <div class="ufeat"><div class="ufeat-ico" style="background:rgba(48,209,88,.2)">📋</div><div class="ufeat-t"><strong>Detailed student reports</strong><span>Individual feedback helps students improve even if they don't clear a round</span></div></div>
+      <div class="ufeat"><div class="ufeat-ico" style="background:rgba(255,159,10,.2)">🔗</div><div class="ufeat-t"><strong>Company integrations</strong><span>Share reports directly with recruiting companies in one click</span></div></div>
+      <div class="ufeat"><div class="ufeat-ico" style="background:rgba(50,173,230,.2)">🛡️</div><div class="ufeat-t"><strong>AI-assisted proctoring</strong><span>Live monitoring to ensure fair and consistent evaluation for all students</span></div></div>
+      <div class="ufeat"><div class="ufeat-ico" style="background:rgba(255,69,58,.2)">💰</div><div class="ufeat-t"><strong>University pricing</strong><span>Special bulk pricing for educational institutions with flexible billing cycles</span></div></div>
+    </div>
+
+    <div class="uni-logos reveal">
+      <p class="ul-label">Partner colleges &amp; universities</p>
+      <div class="ul-row">
+        <span class="ul-badge">IIT Delhi</span><span class="ul-badge">IIT Bombay</span>
+        <span class="ul-badge">IIT Bangalore</span><span class="ul-badge">BITS Pilani</span>
+        <span class="ul-badge">NIT Trichy</span><span class="ul-badge">VIT Vellore</span>
+        <span class="ul-badge">SRM University</span><span class="ul-badge">Manipal Institute</span>
+        <span class="ul-badge">Amity University</span><span class="ul-badge">Symbiosis</span>
+        <span class="ul-badge">Christ University</span><span class="ul-badge">IMT Ghaziabad</span>
+      </div>
+    </div>
+
+    <div class="uni-cta-box reveal">
+      <h3>Ready to transform your placement season?</h3>
+      <p>Talk to our campus team — we'll set you up before your next placement drive.</p>
+      <div class="ucta-btns">
+        <a href="demo.html" class="btn btn-blue btn-xl">Schedule Campus Demo →</a>
+        <a href="contact.html" class="btn-glass">Contact Campus Team</a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section style="background:var(--w)">
+  <div class="eyebrow">Reviews</div>
+  <h2 class="t-title">Loved by hiring teams.</h2>
+  <div class="testi-grid">
+    <div class="tcard reveal d1"><div class="tcard-stars">★★★★★</div><p class="tcard-text">"TalentQueue transformed our hiring. We went from 3 weeks per hire to 5 days. The report quality is better than most internal interviews."</p><div class="tcard-author"><div class="ta-av" style="background:linear-gradient(135deg,#0071e3,#5e5ce6)">VR</div><div><div class="ta-name">Vikram Rathi</div><div class="ta-role">VP Engineering · Razorpay</div></div></div></div>
+    <div class="tcard reveal d2"><div class="tcard-stars">★★★★★</div><p class="tcard-text">"As a hiring manager it's a game changer. My team doesn't waste time screening anymore. The panel is genuinely FAANG calibre."</p><div class="tcard-author"><div class="ta-av" style="background:linear-gradient(135deg,#30d158,#32ade6)">ST</div><div><div class="ta-name">Sneha Thomas</div><div class="ta-role">Eng. Manager · Meesho</div></div></div></div>
+    <div class="tcard reveal d3"><div class="tcard-stars">★★★★★</div><p class="tcard-text">"The 2-hour report turnaround saves us 40+ engineering hours per month. Zero bad hires in 18 months since adopting TalentQueue."</p><div class="tcard-author"><div class="ta-av" style="background:linear-gradient(135deg,#ff9f0a,#ff3b30)">AM</div><div><div class="ta-name">Arjun Mehta</div><div class="ta-role">CTO · Juspay</div></div></div></div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section style="background:var(--bg);text-align:center">
+  <div class="eyebrow" style="justify-content:center;display:flex">Pricing</div>
+  <h2 class="t-title">Simple, transparent pricing.</h2>
+  <p class="t-sub mx" style="max-width:420px">No hidden fees. Pay for interviews, not seats.</p>
+  <div class="price-grid">
+    <div class="pcard reveal d1">
+      <div class="plan-name">Starter</div>
+      <div class="price-row"><strong>₹0</strong><span>/mo</span></div>
+      <p class="plan-desc">For early-stage teams exploring structured hiring.</p>
+      <ul class="plan-feats"><li><span class="pf-ck">✓</span>5 AI screenings / month</li><li><span class="pf-ck">✓</span>Basic candidate reports</li><li><span class="pf-ck">✓</span>1 user seat</li><li><span class="pf-ck">✓</span>Email support</li></ul>
+      <a href="#" class="btn btn-ghost" style="justify-content:center;border-radius:12px;padding:12px">Get started free</a>
+    </div>
+    <div class="pcard feat reveal d2">
+      <div class="feat-pill">Most Popular</div>
+      <div class="plan-name">Growth</div>
+      <div class="price-row"><strong>₹65,000</strong><span>/mo</span></div>
+      <p class="plan-desc">For growing teams that need quality interviews at scale.</p>
+      <ul class="plan-feats"><li><span class="pf-ck">✓</span>40 expert interviews / month</li><li><span class="pf-ck">✓</span>Full structured reports</li><li><span class="pf-ck">✓</span>5 user seats</li><li><span class="pf-ck">✓</span>ATS integrations</li><li><span class="pf-ck">✓</span>Priority support</li><li><span class="pf-ck">✓</span>Hiring insights dashboard</li></ul>
+      <a href="demo.html" class="btn btn-blue" style="justify-content:center;border-radius:12px;padding:12px">Start 14-day trial</a>
+    </div>
+    <div class="pcard reveal d3">
+      <div class="plan-name">Enterprise</div>
+      <div class="price-row"><strong style="font-size:2.2rem">Custom</strong></div>
+      <p class="plan-desc">For universities, large orgs, and high-volume pipelines.</p>
+      <ul class="plan-feats"><li><span class="pf-ck">✓</span>Unlimited interviews</li><li><span class="pf-ck">✓</span>Custom rubrics &amp; workflows</li><li><span class="pf-ck">✓</span>Unlimited seats</li><li><span class="pf-ck">✓</span>Dedicated account manager</li><li><span class="pf-ck">✓</span>SLA guarantees</li><li><span class="pf-ck">✓</span>University pricing available</li></ul>
+      <a href="contact.html" class="btn btn-ghost" style="justify-content:center;border-radius:12px;padding:12px">Contact sales</a>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="final-cta">
+  <h2 class="t-title">Reclaim your engineering<br>bandwidth today.</h2>
+  <p class="t-sub">Join 500+ companies and 300+ universities hiring smarter.</p>
+  <div class="cta-row">
+    <a href="demo.html" class="btn btn-blue btn-xl">Request a Free Demo →</a>
+    <a href="contact.html" class="btn btn-ghost btn-xl">Talk to Sales</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="ft">
+    <div class="footer-brand">
+      <div class="fb-name">TalentQueue</div>
+      <p class="fb-desc">Expert-led interviews. 2-hour reports. Zero engineering burnout.</p>
+    </div>
+    <div class="fc"><h4>Products</h4><ul><li><a href="interview-as-a-service.html">Interview as a Service</a></li><li><a href="mock-interviews.html">Mock Interviews</a></li><li><a href="features.html">AI Screening</a></li><li><a href="#universities">For Universities</a></li></ul></div>
+    <div class="fc"><h4>Company</h4><ul><li><a href="why.html">Why TalentQueue</a></li><li><a href="blog.html">Blog</a></li><li><a href="case-studies.html">Case Studies</a></li><li><a href="join-as-interviewer.html">Join as Interviewer</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+    <div class="fc"><h4>Legal</h4><ul><li><a href="#">Privacy Policy</a></li><li><a href="#">Terms of Service</a></li><li><a href="#">Security</a></li></ul></div>
+  </div>
+  <div class="fb-btm">
+    <p>© 2025 TalentQueue, Inc. All rights reserved.</p>
+    <div class="soc-row"><a href="#" class="soc-btn">𝕏</a><a href="#" class="soc-btn">in</a><a href="#" class="soc-btn">f</a></div>
+  </div>
+</footer>
+
+<script>
+// Hamburger
+const ham=document.getElementById('ham'),mob=document.getElementById('mobNav');
+let open=false;
+ham?.addEventListener('click',()=>{
+  open=!open;mob?.classList.toggle('open',open);
+  document.body.style.overflow=open?'hidden':'';
+  const s=ham.querySelectorAll('span');
+  if(open){s[0].style.transform='rotate(45deg) translate(5px,5px)';s[1].style.opacity='0';s[2].style.transform='rotate(-45deg) translate(5px,-5px)';}
+  else{s.forEach(x=>{x.style.transform='';x.style.opacity='';})}
+});
+document.querySelectorAll('.mob-nav a').forEach(a=>a.addEventListener('click',()=>{
+  open=false;mob?.classList.remove('open');document.body.style.overflow='';
+  ham?.querySelectorAll('span').forEach(s=>{s.style.transform='';s.style.opacity='';});
+}));
+
+// Nav opacity on scroll
+window.addEventListener('scroll',()=>{
+  const n=document.getElementById('nav');
+  if(n)n.style.background=window.scrollY>10?'rgba(255,255,255,.92)':'rgba(255,255,255,.85)';
+});
+
+// Scroll reveal
+const obs=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible');}),{threshold:.08});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+
+// Active nav link
+const path=window.location.pathname.split('/').pop()||'index.html';
+document.querySelectorAll('.nav-links a').forEach(a=>{if(a.getAttribute('href')===path)a.classList.add('active');});
+</script>
+</body>
+</html>

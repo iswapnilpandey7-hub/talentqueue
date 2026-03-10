@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Case Studies — TalentQueue</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+/* ── TalentQueue Apple UI Design System ── */
+:root{
+  --black:#1d1d1f;--g1:#424245;--g2:#6e6e73;--g3:#86868b;
+  --g4:#aeaeb2;--g5:#d1d1d6;--g6:#e5e5ea;--bg:#f5f5f7;--w:#fff;
+  --blue:#0071e3;--green:#30d158;--indigo:#5e5ce6;
+  --orange:#ff9f0a;--teal:#32ade6;--red:#ff3b30;
+  --glass:rgba(255,255,255,0.75);
+  --nav-h:52px;--r:22px;--pill:100px;
+  --font:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-font-smoothing:antialiased}
+body{font-family:var(--font);background:var(--w);color:var(--black);overflow-x:hidden;line-height:1.5}
+a{text-decoration:none}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:999;height:var(--nav-h);
+  background:rgba(255,255,255,.85);backdrop-filter:saturate(180%) blur(20px);
+  -webkit-backdrop-filter:saturate(180%) blur(20px);
+  border-bottom:1px solid rgba(0,0,0,.08);
+  display:flex;align-items:center;justify-content:space-between;padding:0 5%;transition:background .3s}
+.logo{font-size:1.05rem;font-weight:700;color:var(--black);display:flex;align-items:center;gap:8px;letter-spacing:-.02em}
+.logo-mark{width:26px;height:26px;border-radius:7px;background:var(--black);display:flex;align-items:center;justify-content:center;font-size:.6rem;font-weight:800;color:#fff}
+.nav-links{display:flex;align-items:center;gap:2px;list-style:none}
+.nav-links a{font-size:.83rem;font-weight:500;color:var(--g1);padding:6px 12px;border-radius:var(--pill);transition:all .2s}
+.nav-links a:hover{background:var(--bg);color:var(--black)}
+.nav-links a.active{color:var(--blue)}
+.nav-cta{display:flex;gap:8px}
+
+/* BUTTONS */
+.btn{display:inline-flex;align-items:center;gap:6px;padding:9px 20px;border-radius:var(--pill);
+  font-family:var(--font);font-size:.86rem;font-weight:500;cursor:pointer;border:none;
+  transition:all .22s cubic-bezier(.4,0,.2,1);white-space:nowrap}
+.btn-fill{background:var(--black);color:#fff}
+.btn-fill:hover{background:#3a3a3c;transform:scale(1.02)}
+.btn-blue{background:var(--blue);color:#fff;box-shadow:0 2px 10px rgba(0,113,227,.3)}
+.btn-blue:hover{background:#0077ed;transform:scale(1.02);box-shadow:0 4px 18px rgba(0,113,227,.4)}
+.btn-ghost{background:var(--bg);color:var(--g1)}
+.btn-ghost:hover{background:var(--g6);color:var(--black)}
+.btn-outline{background:transparent;color:var(--blue);border:1.5px solid rgba(0,113,227,.3)}
+.btn-outline:hover{background:rgba(0,113,227,.05);border-color:var(--blue)}
+.btn-green{background:var(--green);color:#fff;box-shadow:0 2px 10px rgba(48,209,88,.3)}
+.btn-green:hover{transform:scale(1.02)}
+.btn-lg{padding:13px 28px;font-size:.93rem}
+.btn-xl{padding:16px 36px;font-size:.98rem;font-weight:600}
+
+/* HAMBURGER */
+.ham{display:none;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer;padding:4px}
+.ham span{display:block;width:22px;height:1.5px;background:var(--black);border-radius:2px;transition:all .3s}
+.mob-nav{position:fixed;inset:0;z-index:998;background:rgba(255,255,255,.96);backdrop-filter:blur(20px);
+  transform:translateY(-100%);transition:transform .4s cubic-bezier(.4,0,.2,1);padding:var(--nav-h) 5% 0}
+.mob-nav.open{transform:translateY(0)}
+.mob-nav ul{list-style:none;padding-top:28px;display:flex;flex-direction:column;gap:0}
+.mob-nav a{display:block;padding:14px 0;font-size:1.2rem;font-weight:600;color:var(--black);border-bottom:1px solid var(--g6)}
+.mob-cta{margin-top:20px;display:flex;flex-direction:column;gap:10px}
+
+/* TYPE */
+.t-hero{font-size:clamp(2.8rem,6.5vw,5.6rem);font-weight:700;letter-spacing:-.04em;line-height:1.05}
+.t-title{font-size:clamp(1.9rem,3.8vw,3.2rem);font-weight:700;letter-spacing:-.03em;line-height:1.1}
+.t-head{font-size:clamp(1.2rem,2vw,1.7rem);font-weight:600;letter-spacing:-.02em;line-height:1.2}
+.t-sub{font-size:clamp(.95rem,1.4vw,1.15rem);font-weight:400;color:var(--g2);line-height:1.65}
+.tc{text-align:center}.mx{margin-left:auto;margin-right:auto}
+
+/* SECTIONS */
+section{padding:88px 5%}
+.eyebrow{font-size:.76rem;font-weight:600;text-transform:uppercase;letter-spacing:.1em;color:var(--blue);margin-bottom:12px}
+.eyebrow.green{color:var(--green)}.eyebrow.indigo{color:var(--indigo)}
+.eyebrow.orange{color:var(--orange)}.eyebrow.teal{color:var(--teal)}.eyebrow.red{color:var(--red)}
+
+/* PAGE HERO (inner pages) */
+.page-hero{min-height:46vh;padding:calc(var(--nav-h)+72px) 5% 64px;
+  display:flex;align-items:center;background:var(--black);position:relative;overflow:hidden}
+.page-hero::before{content:'';position:absolute;inset:0;
+  background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),
+  linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);
+  background-size:56px 56px;pointer-events:none}
+.ph-content{position:relative;z-index:2;max-width:700px}
+.ph-badge{display:inline-flex;align-items:center;gap:7px;background:rgba(255,255,255,.08);
+  border:1px solid rgba(255,255,255,.12);padding:5px 13px;border-radius:var(--pill);
+  font-size:.76rem;font-weight:500;color:rgba(255,255,255,.6);margin-bottom:22px}
+.page-hero h1{color:#fff;margin-bottom:18px}
+.page-hero h1 em{font-style:normal;color:var(--blue)}
+.page-hero .t-sub{color:rgba(255,255,255,.5);max-width:520px;margin-bottom:28px}
+
+/* CARDS */
+.card{background:var(--w);border-radius:var(--r);padding:32px;border:1px solid var(--g6);transition:all .28s cubic-bezier(.4,0,.2,1)}
+.card:hover{transform:translateY(-4px);box-shadow:0 18px 50px rgba(0,0,0,.07)}
+.card-ico{width:44px;height:44px;border-radius:13px;display:flex;align-items:center;justify-content:center;font-size:1.2rem;margin-bottom:18px}
+.card h3{font-size:1.05rem;font-weight:600;color:var(--black);margin-bottom:7px;letter-spacing:-.01em}
+.card p{font-size:.85rem;color:var(--g2);line-height:1.7}
+
+/* CHIPS */
+.chip-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.chip{padding:3px 10px;border-radius:var(--pill);font-size:.7rem;font-weight:600}
+.chip-blue{background:rgba(0,113,227,.1);color:var(--blue)}
+.chip-green{background:rgba(48,209,88,.1);color:#28a745}
+.chip-indigo{background:rgba(94,92,230,.1);color:var(--indigo)}
+.chip-orange{background:rgba(255,159,10,.1);color:var(--orange)}
+.chip-gray{background:var(--bg);color:var(--g1)}
+
+/* FORM */
+.form-field{display:flex;flex-direction:column;gap:5px;margin-bottom:13px}
+.form-field label{font-size:.78rem;font-weight:600;color:var(--g1)}
+.form-field input,.form-field select,.form-field textarea{
+  padding:11px 14px;border:1.5px solid var(--g6);border-radius:12px;
+  font-family:var(--font);font-size:.9rem;color:var(--black);background:var(--bg);transition:border-color .2s}
+.form-field input:focus,.form-field select:focus,.form-field textarea:focus{outline:none;border-color:var(--blue);background:var(--w)}
+.form-field textarea{min-height:100px;resize:vertical}
+.form-msg{padding:11px 15px;border-radius:10px;font-size:.84rem;font-weight:500;margin-top:6px;display:none}
+.form-msg.ok{background:rgba(48,209,88,.1);color:#1a7a3a;border:1px solid rgba(48,209,88,.2);display:block}
+.form-msg.err{background:rgba(255,59,48,.08);color:var(--red);border:1px solid rgba(255,59,48,.15);display:block}
+
+/* AVATAR */
+.av{border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;color:#fff;flex-shrink:0}
+
+/* REVEAL */
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .55s cubic-bezier(.4,0,.2,1),transform .55s cubic-bezier(.4,0,.2,1)}
+.reveal.visible{opacity:1;transform:none}
+.d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}.d4{transition-delay:.4s}
+
+/* FOOTER */
+footer{background:var(--bg);border-top:1px solid var(--g6);padding:44px 5% 28px}
+.ft{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:44px;margin-bottom:36px;padding-bottom:36px;border-bottom:1px solid var(--g6)}
+.fb-name{font-size:.96rem;font-weight:700;color:var(--black);margin-bottom:9px}
+.fb-desc{font-size:.8rem;color:var(--g3);line-height:1.7;max-width:220px}
+.fc h4{font-size:.74rem;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:var(--g3);margin-bottom:13px}
+.fc ul{list-style:none;display:flex;flex-direction:column;gap:7px}
+.fc a{font-size:.82rem;color:var(--g2);transition:color .2s}
+.fc a:hover{color:var(--black)}
+.fb-btm{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+.fb-btm p{font-size:.76rem;color:var(--g3)}
+.soc-row{display:flex;gap:7px}
+.soc-btn{width:28px;height:28px;border-radius:7px;background:var(--g6);display:flex;align-items:center;justify-content:center;font-size:.72rem;color:var(--g2);transition:all .2s}
+.soc-btn:hover{background:var(--g5);color:var(--black)}
+
+/* RESPONSIVE */
+@media(max-width:900px){.ft{grid-template-columns:1fr 1fr}}
+@media(max-width:768px){
+  .nav-links,.nav-cta{display:none}.ham{display:flex}
+  section{padding:68px 5%}.page-hero{padding:calc(var(--nav-h)+52px) 5% 48px}
+  .ft{grid-template-columns:1fr}}
+
+
+.cs-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:44px}
+.cs-card{background:var(--w);border-radius:var(--r);padding:36px;border:1px solid var(--g6);transition:all .28s}
+.cs-card:hover{transform:translateY(-4px);box-shadow:0 18px 50px rgba(0,0,0,.07)}
+.cs-tag{display:inline-block;margin-bottom:14px}
+.cs-company{font-size:1.3rem;font-weight:800;letter-spacing:-.03em;color:var(--black);margin-bottom:5px}
+.cs-type{font-size:.78rem;color:var(--g3);margin-bottom:18px}
+.cs-metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding:18px 0;border-top:1px solid var(--g6);border-bottom:1px solid var(--g6);margin:18px 0}
+.cs-met strong{font-size:1.5rem;font-weight:700;letter-spacing:-.03em;color:var(--black);display:block;margin-bottom:2px}
+.cs-met span{font-size:.72rem;color:var(--g3)}
+.cs-quote{font-size:.86rem;color:var(--g2);line-height:1.75;font-style:italic;margin-bottom:14px}
+.cs-person{display:flex;align-items:center;gap:10px}
+.logos-strip{display:flex;flex-wrap:wrap;gap:10px;margin-top:44px;justify-content:center}
+.cs-logo{background:var(--bg);border:1px solid var(--g6);border-radius:var(--pill);padding:8px 20px;font-size:.84rem;font-weight:600;color:var(--g1)}
+@media(max-width:900px){.cs-grid{grid-template-columns:1fr}}
+
+</style>
+</head>
+<body>
+
+<nav id="nav">
+  <a href="index.html" class="logo"><div class="logo-mark">TQ</div>TalentQueue</a>
+  <ul class="nav-links">
+    <li><a href="why.html">Why Us</a></li>
+    <li><a href="how-it-works.html">How It Works</a></li>
+    <li><a href="features.html">Features</a></li>
+    <li><a href="index.html#universities">Universities</a></li>
+    <li><a href="pricing.html">Pricing</a></li>
+    <li><a href="blog.html">Resources</a></li>
+  </ul>
+  <div class="nav-cta">
+    <a href="login.html" class="btn btn-ghost">Sign In</a>
+    <a href="demo.html" class="btn btn-blue">Request Demo</a>
+  </div>
+  <button class="ham" id="ham"><span></span><span></span><span></span></button>
+</nav>
+<div class="mob-nav" id="mobNav">
+  <ul>
+    <li><a href="why.html">Why TalentQueue</a></li>
+    <li><a href="how-it-works.html">How It Works</a></li>
+    <li><a href="features.html">Features</a></li>
+    <li><a href="index.html#universities">Universities</a></li>
+    <li><a href="interview-as-a-service.html">Interview as a Service</a></li>
+    <li><a href="mock-interviews.html">Mock Interviews</a></li>
+    <li><a href="pricing.html">Pricing</a></li>
+    <li><a href="join-as-interviewer.html">Join as Interviewer</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+  <div class="mob-cta">
+    <a href="login.html" class="btn btn-ghost btn-lg">Sign In</a>
+    <a href="demo.html" class="btn btn-blue btn-lg">Request Demo</a>
+  </div>
+</div>
+
+
+<section class="page-hero">
+  <div style="position:absolute;inset:0;background:radial-gradient(ellipse 55% 60% at 40% 50%,rgba(48,209,88,.15) 0%,transparent 55%)"></div>
+  <div class="ph-content">
+    <div class="ph-badge">📋 Case Studies</div>
+    <h1 class="t-title">Real results from<br>real <em>engineering teams</em>.</h1>
+    <p class="t-sub">How companies across India and the world used TalentQueue to hire faster, hire better, and stop burning out their engineers.</p>
+  </div>
+</section>
+
+<section style="background:var(--bg)">
+  <div class="eyebrow">Results</div>
+  <h2 class="t-title">Four stories. Real numbers.</h2>
+  <div class="cs-grid">
+    <div class="cs-card reveal d1">
+      <span class="cs-tag chip chip-orange">Logistics · Series C</span>
+      <div class="cs-company">XpressBees</div>
+      <div class="cs-type">Backend + DevOps hiring · 80 engineers in 6 weeks</div>
+      <div class="cs-metrics">
+        <div class="cs-met"><strong>3×</strong><span>Faster time-to-hire</span></div>
+        <div class="cs-met"><strong>400+</strong><span>Engineering hrs saved</span></div>
+        <div class="cs-met"><strong>98%</strong><span>Offer acceptance rate</span></div>
+      </div>
+      <p class="cs-quote">"We needed to scale our tech team aggressively ahead of the peak season. TalentQueue let us run 12 interviews a day without pulling engineers off product. The quality was indistinguishable from our internal bar."</p>
+      <div class="cs-person"><div class="av" style="width:32px;height:32px;font-size:.68rem;background:linear-gradient(135deg,#ff9f0a,#ff3b30)">VN</div><div><div style="font-size:.84rem;font-weight:600;color:var(--black)">Vijay N.</div><div style="font-size:.73rem;color:var(--g3)">VP Engineering · XpressBees</div></div></div>
+    </div>
+    <div class="cs-card reveal d2">
+      <span class="cs-tag chip chip-blue">Healthcare IT · Enterprise</span>
+      <div class="cs-company">Gainwell Technologies</div>
+      <div class="cs-type">Full-stack + Data engineering · 120 engineers</div>
+      <div class="cs-metrics">
+        <div class="cs-met"><strong>400+</strong><span>Hrs saved monthly</span></div>
+        <div class="cs-met"><strong>62%</strong><span>Reduction in mis-hires</span></div>
+        <div class="cs-met"><strong>4.8★</strong><span>Avg. candidate rating</span></div>
+      </div>
+      <p class="cs-quote">"The structured rubrics and calibration sessions with TalentQueue's team were a game-changer. For the first time, our hiring bar was consistent across 6 cities. Mis-hires dropped by more than half."</p>
+      <div class="cs-person"><div class="av" style="width:32px;height:32px;font-size:.68rem;background:linear-gradient(135deg,#0071e3,#5e5ce6)">AK</div><div><div style="font-size:.84rem;font-weight:600;color:var(--black)">Amit K.</div><div style="font-size:.73rem;color:var(--g3)">CTO · Gainwell India</div></div></div>
+    </div>
+    <div class="cs-card reveal d1">
+      <span class="cs-tag chip chip-indigo">Fintech · Series B</span>
+      <div class="cs-company">Juspay</div>
+      <div class="cs-type">Haskell + backend · Specialized talent hiring</div>
+      <div class="cs-metrics">
+        <div class="cs-met"><strong>5 days</strong><span>Avg. time to hire</span></div>
+        <div class="cs-met"><strong>0</strong><span>Bad hires in 18 months</span></div>
+        <div class="cs-met"><strong>100%</strong><span>Report accuracy</span></div>
+      </div>
+      <p class="cs-quote">"Finding engineers who actually know Haskell and functional programming is notoriously hard. TalentQueue found us domain experts who could actually assess our candidates — something we couldn't do internally."</p>
+      <div class="cs-person"><div class="av" style="width:32px;height:32px;font-size:.68rem;background:linear-gradient(135deg,#5e5ce6,#32ade6)">SR</div><div><div style="font-size:.84rem;font-weight:600;color:var(--black)">Sriram R.</div><div style="font-size:.73rem;color:var(--g3)">CTO · Juspay</div></div></div>
+    </div>
+    <div class="cs-card reveal d2">
+      <span class="cs-tag chip chip-green">E-commerce · Series F</span>
+      <div class="cs-company">Meesho</div>
+      <div class="cs-type">Hypergrowth hiring · 200+ engineers in Q4</div>
+      <div class="cs-metrics">
+        <div class="cs-met"><strong>200+</strong><span>Hires in one quarter</span></div>
+        <div class="cs-met"><strong>85%</strong><span>Less eng. interview load</span></div>
+        <div class="cs-met"><strong>2.1 days</strong><span>Avg. time-to-offer</span></div>
+      </div>
+      <p class="cs-quote">"Q4 is our most critical period and we needed 200 engineers fast. TalentQueue ran our entire interview pipeline in parallel — something that would have taken us 6 months in-house took 11 weeks."</p>
+      <div class="cs-person"><div class="av" style="width:32px;height:32px;font-size:.68rem;background:linear-gradient(135deg,#30d158,#0071e3)">PT</div><div><div style="font-size:.84rem;font-weight:600;color:var(--black)">Prashant T.</div><div style="font-size:.73rem;color:var(--g3)">Head of Engineering · Meesho</div></div></div>
+    </div>
+  </div>
+</section>
+
+<section style="background:var(--w);text-align:center">
+  <div class="eyebrow" style="display:flex;justify-content:center">Clients</div>
+  <h2 class="t-title">500+ companies trust<br>TalentQueue.</h2>
+  <div class="logos-strip reveal">
+    <span class="cs-logo">Razorpay</span><span class="cs-logo">Swiggy</span><span class="cs-logo">PhonePe</span>
+    <span class="cs-logo">CRED</span><span class="cs-logo">Zomato</span><span class="cs-logo">Meesho</span>
+    <span class="cs-logo">BrowserStack</span><span class="cs-logo">Freshworks</span><span class="cs-logo">Juspay</span>
+    <span class="cs-logo">XpressBees</span><span class="cs-logo">Gainwell</span><span class="cs-logo">Postman</span>
+  </div>
+  <div style="margin-top:44px;display:flex;justify-content:center;gap:10px;flex-wrap:wrap">
+    <a href="demo.html" class="btn btn-blue btn-xl">Become our next success story →</a>
+    <a href="contact.html" class="btn btn-ghost btn-xl">Contact Sales</a>
+  </div>
+</section>
+
+
+<footer>
+  <div class="ft">
+    <div>
+      <div class="fb-name">TalentQueue</div>
+      <p class="fb-desc">Expert-led interviews. 2-hour reports. Zero engineering burnout.</p>
+    </div>
+    <div class="fc"><h4>Products</h4><ul>
+      <li><a href="interview-as-a-service.html">Interview as a Service</a></li>
+      <li><a href="mock-interviews.html">Mock Interviews</a></li>
+      <li><a href="features.html">AI Screening</a></li>
+      <li><a href="index.html#universities">For Universities</a></li>
+    </ul></div>
+    <div class="fc"><h4>Company</h4><ul>
+      <li><a href="why.html">Why TalentQueue</a></li>
+      <li><a href="blog.html">Blog</a></li>
+      <li><a href="case-studies.html">Case Studies</a></li>
+      <li><a href="join-as-interviewer.html">Join as Interviewer</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul></div>
+    <div class="fc"><h4>Legal</h4><ul>
+      <li><a href="#">Privacy Policy</a></li>
+      <li><a href="#">Terms of Service</a></li>
+      <li><a href="#">Security</a></li>
+    </ul></div>
+  </div>
+  <div class="fb-btm">
+    <p>© 2025 TalentQueue, Inc. All rights reserved.</p>
+    <div class="soc-row">
+      <a href="#" class="soc-btn">𝕏</a>
+      <a href="#" class="soc-btn">in</a>
+      <a href="#" class="soc-btn">f</a>
+    </div>
+  </div>
+</footer>
+
+
+<script>
+const ham=document.getElementById('ham'),mob=document.getElementById('mobNav');
+let open=false;
+ham?.addEventListener('click',()=>{
+  open=!open;mob?.classList.toggle('open',open);
+  document.body.style.overflow=open?'hidden':'';
+  const s=ham.querySelectorAll('span');
+  if(open){s[0].style.transform='rotate(45deg) translate(5px,5px)';s[1].style.opacity='0';s[2].style.transform='rotate(-45deg) translate(5px,-5px)';}
+  else{s.forEach(x=>{x.style.transform='';x.style.opacity='';})}
+});
+document.querySelectorAll('.mob-nav a').forEach(a=>a.addEventListener('click',()=>{
+  open=false;mob?.classList.remove('open');document.body.style.overflow='';
+  ham?.querySelectorAll('span').forEach(s=>{s.style.transform='';s.style.opacity='';});
+}));
+window.addEventListener('scroll',()=>{
+  const n=document.getElementById('nav');
+  if(n)n.style.background=window.scrollY>10?'rgba(255,255,255,.92)':'rgba(255,255,255,.85)';
+});
+const obs=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible');}),{threshold:.08});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+const path=window.location.pathname.split('/').pop()||'index.html';
+document.querySelectorAll('.nav-links a').forEach(a=>{if(a.getAttribute('href')===path)a.classList.add('active');});
+</script>
+
+
+</body>
+</html>
